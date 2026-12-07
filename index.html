@@ -78,6 +78,7 @@ details.ob .two{margin-top:12px}
 .bar{display:grid;grid-template-columns:120px minmax(0,1fr) 40px;gap:10px;align-items:center;font-weight:600}
 .bar i{display:block;height:22px;border-radius:6px;background:var(--g)}
 .bar .t{height:22px;background:var(--line);border-radius:6px;overflow:hidden}
+.send{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.send .btn{font-size:16px;padding:12px 28px}.sent{color:var(--g);font-weight:700;font-size:15px}
 .wait{border:2px dashed var(--line);border-radius:14px;padding:16px;color:var(--soft)}
 </style>
 <style>
@@ -184,7 +185,7 @@ function body(d){
 function renderResp(){
   const d=DYN.find(x=>x.id===view)||DYN[0];
   if(!released(d.id)){$('#main').innerHTML=`<div class="note">Aguardando o facilitador liberar a primeira dinâmica. Deixe esta página aberta.</div>`;return}
-  $('#main').innerHTML=`<section class="dyn"><div class="dhead"><div class="code">${esc(d.code)}</div><h2>${esc(d.t)}</h2><div class="ask">${esc(d.ask)}</div><p class="how">${esc(d.how)}</p></div>${body(d)}</section>`;
+  $('#main').innerHTML=`<section class="dyn"><div class="dhead"><div class="code">${esc(d.code)}</div><h2>${esc(d.t)}</h2><div class="ask">${esc(d.ask)}</div><p class="how">${esc(d.how)}</p></div>${body(d)}<div class="send"><button class="btn on" id="enviar" type="button">Enviar resposta</button><span class="sent" id="sent" aria-live="polite">${(mine[d.id]||{})._enviado?'Resposta enviada. Se mudar algo, envie de novo.':''}</span></div></section>`;
 }
 function ansHtml(d,r){
   const a=r.data[d.id]||{};const rows=[];
@@ -196,7 +197,7 @@ function ansHtml(d,r){
   else if(d.id==='d12'){rows.push(['Internas',a.int],['Externas',a.ext]);[1,2,3,4,5].forEach(i=>rows.push([i+'º obstáculo',a['top'+i]]))}
   else if(d.id==='d14')[1,2,3,4,5].forEach(i=>{if(a['o'+i]||a['acao'+i])rows.push(['Obstáculo '+i,[a['o'+i],...OBF.map(([k,l])=>a[k+i]?l+': '+a[k+i]:'')].filter(Boolean).join('\n')])});
   const f=rows.filter(([,v])=>v);
-  return `<div class="ans"><h4>${esc(names[r.id]||'Sócio')}</h4>${f.length?`<dl>${f.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:'<span class="empty">Ainda sem resposta.</span>'}<button class="del" data-del="${esc(r.id)}">${armed===r.id?'Confirmar: apagar todas as respostas desta pessoa':'Apagar respostas desta pessoa'}</button></div>`;
+  return `<div class="ans"><h4>${esc(names[r.id]||'Sócio')}${a._enviado?' · enviado':(f.length?' · rascunho':'')}</h4>${f.length?`<dl>${f.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:'<span class="empty">Ainda sem resposta.</span>'}<button class="del" data-del="${esc(r.id)}">${armed===r.id?'Confirmar: apagar todas as respostas desta pessoa':'Apagar respostas desta pessoa'}</button></div>`;
 }
 function renderPanel(){
   $('#main').innerHTML=`<div class="panel">${DYN.map(d=>{
@@ -214,7 +215,7 @@ function queueSave(){clearTimeout(saveT);saveEl.textContent='Salvando…';saveT=
 async function post(b){const r=await fetch(API,{method:'POST',body:JSON.stringify(b)});return r.json()}
 async function get(q){const r=await fetch(API+'?'+new URLSearchParams(q));return r.json()}
 async function doSave(){
-  if(saving){again=true;return}
+  if(saving){again=true;while(saving)await new Promise(r=>setTimeout(r,200));return}
   const list=[...dirty];dirty.clear();if(!list.length){saveEl.textContent='Salvo';return}
   saving=true;
   try{for(const d of list){const r=await post({a:'save',nome:me,dyn:d,data:mine[d]||{}});if(!r.ok)throw r}saveEl.textContent='Salvo'}
@@ -237,6 +238,8 @@ document.addEventListener('click',e=>{
     if(rv[d.id])delete rv[d.id];else{const c={};d.opts.forEach(([o])=>c[o]=0);all.forEach(r=>{const v=(r.data[d.id]||{}).v;if(v in c)c[v]++});rv[d.id]={counts:c,at:Date.now()}}
     saveCfg({reveal:rv});return}
   if(b.dataset.del){const id=b.dataset.del;if(armed!==id){armed=id;render();return}armed=null;post({a:'del',senha,nome:id}).then(pollAll).catch(()=>{saveEl.textContent='Não foi possível apagar.'});return}
+  if(b.id==='enviar'){const d=view;mine[d]={...(mine[d]||{}),_enviado:new Date().toLocaleString('pt-BR')};dirty.add(d);clearTimeout(saveT);b.disabled=true;b.textContent='Enviando…';
+    doSave().then(()=>{b.disabled=false;b.textContent='Enviar resposta';const t=$('#sent');if(t)t.textContent=dirty.size?'Não foi possível enviar agora. Tente de novo.':'Resposta enviada. Se mudar algo, envie de novo.'});return}
   if(b.id==='sair'){try{localStorage.removeItem('ltl_nome')}catch(e){}location.reload();return}
 });
 
