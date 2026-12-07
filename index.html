@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinâmicas · Grupo LTL</title>
+<meta name="claude:search" content="Caderno digital das sete dinâmicas do Encontro 1 de planejamento estratégico. Cada sócio abre o link, responde as dinâmicas liberadas pelo facilitador e as respostas ficam salvas. O facilitador tem um painel para liberar etapas, ver as respostas e revelar o resultado dos votos. Visual verde e amarelo, com uma capa de revista para a visão 2030.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;600;700&family=Playfair+Display:wght@900&display=swap">
+<style>
+/* VOICE: caderno de workshop executivo, direto, sem enfeite
+   IDEA: a apostila impressa do encontro virou um caderno no celular, etapa por etapa
+   PICTURE: a etapa ativa ocupa a tela; a capa VISÃO 2030 se monta enquanto o sócio digita
+   COLOUR and TYPE: verde LTL dominante, creme de apoio, amarelo de acento; Barlow Condensed + Inter
+   LAYOUT: barra de etapas no topo, uma coluna calma de campos, painel do facilitador em grade */
+:root{color-scheme:light dark;--bg:light-dark(#F4F1E8,#0F1712);--card:light-dark(#FFFFFF,#18231C);--ink:light-dark(#14201A,#ECEAE2);--soft:light-dark(#55645A,#A9B7AD);--line:light-dark(#DCD6C6,#2C3A31);--g:#008938;--gd:light-dark(#00491E,#7FD49E);--y:#F2B700;--red:#B3121F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#00491E;color:#F4F1E8;padding:18px max(5vw,16px) 0}
+.top .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(30px,5vw,44px);text-transform:uppercase}
+.top .who{font-size:14px;color:#BFD8C8}
+.save{font-size:13px;color:#F2B700;min-height:20px}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:14px 0 16px;max-width:1240px;margin:0 auto;scroll-snap-type:x mandatory}
+.steps button{flex:none;scroll-snap-align:start;min-height:44px;border:1px solid #2E6B45;background:transparent;color:#F4F1E8;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.steps button[aria-current=true]{background:var(--y);color:#14201A;border-color:var(--y)}
+.steps button[disabled]{opacity:.45;cursor:not-allowed}
+.steps .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7FE3A2;margin-right:6px;vertical-align:1px}
+.tabs{display:flex;gap:4px;max-width:1240px;margin:0 auto}
+.tabs button{border:0;background:transparent;color:#BFD8C8;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:700;border-radius:10px 10px 0 0}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,44px) max(5vw,16px) 80px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;color:var(--soft)}
+</style>
+<header class="top">
+  <div class="row"><h1>Dinâmicas do Encontro 1</h1><div><div class="who" id="who">Grupo LTL · Planejamento Estratégico 2027–2030</div><div class="save" id="save" aria-live="polite"></div></div></div>
+  <div class="tabs" id="tabs" hidden></div>
+  <nav class="steps" id="steps" aria-label="Dinâmicas"></nav>
+</header>
+<main id="main"><div class="note">Carregando o caderno…</div></main>
+
+<style>
+.dyn{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.dhead .code{font-size:13px;font-weight:700;color:var(--g);letter-spacing:.04em}
+.dhead h2{font-size:clamp(36px,6vw,52px);text-transform:uppercase;color:var(--gd);margin:4px 0 10px}
+.ask{font-family:'Barlow Condensed',sans-serif;font-size:clamp(24px,3.6vw,32px);font-weight:700;line-height:1.15;border-left:6px solid var(--y);padding-left:14px}
+.how{color:var(--soft);font-size:15px;margin:8px 0 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);display:grid;gap:16px}
+label.f{display:grid;gap:6px;font-weight:600}
+label.f small{font-weight:400;color:var(--soft)}
+input[type=text],textarea{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{min-height:96px;resize:vertical}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.opt{position:relative;display:block;border:2px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;min-height:44px;background:var(--bg)}
+.opt input{position:absolute;opacity:0}
+.opt b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:26px;text-transform:uppercase;color:var(--gd)}
+.opt span{font-size:14px;color:var(--soft)}
+.opt:has(input:checked){border-color:var(--g);background:light-dark(#E6F3EA,#1D3526)}
+.opt:has(input:focus-visible){outline:3px solid var(--y)}
+.scale{display:flex;gap:6px;flex-wrap:wrap}
+.scale button{width:48px;height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.scale button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.q5{display:grid;gap:4px}
+.q5 p{margin:0;color:var(--soft);font-size:14px}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+details.ob{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+details.ob summary{cursor:pointer;font-weight:700;min-height:28px}
+details.ob .two{margin-top:12px}
+.result{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 40px;gap:10px;align-items:center;font-weight:600}
+.bar i{display:block;height:22px;border-radius:6px;background:var(--g)}
+.bar .t{height:22px;background:var(--line);border-radius:6px;overflow:hidden}
+.wait{border:2px dashed var(--line);border-radius:14px;padding:16px;color:var(--soft)}
+</style>
+<style>
+.cov{width:min(100%,340px);aspect-ratio:3/4;background:#F7F5F0;color:#14141A;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.25);border-radius:4px;justify-self:center}
+.cov .mast{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(64px,24cqw,92px);text-align:center;line-height:1;margin-top:6px;letter-spacing:-1px}
+.cov{container-type:inline-size}
+.cov .ed{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--red);padding:0 14px}
+.cov .nums{position:absolute;left:14px;top:34%;display:grid;gap:12px;width:42%}
+.cov .nums b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:30px;color:var(--red);line-height:1;overflow-wrap:anywhere}
+.cov .nums span{font-size:11px;font-weight:700;text-transform:uppercase;overflow-wrap:anywhere}
+.cov .ph{position:absolute;right:0;top:27%;width:52%;height:73%;background:#C9C4B8;display:grid;place-items:center;text-align:center;font-size:12px;color:#4A4640;padding:10px}
+.cov .hl{position:absolute;left:0;right:0;bottom:0;background:rgba(247,245,240,.94);padding:10px 14px 14px}
+.cov .hl small{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--red)}
+.cov .hl p{margin:2px 0 0;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:22px;line-height:1.08;overflow-wrap:anywhere}
+.covwrap{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.covwrap{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+</style>
+<style>
+.panel{display:grid;gap:22px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,24px);display:grid;gap:14px}
+.pcard header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pcard h3{font-size:30px;text-transform:uppercase;color:var(--gd)}
+.pcard h3 small{display:block;font-family:Inter,sans-serif;font-size:13px;color:var(--g);font-weight:700;text-transform:none}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:14px}
+.btn.on{background:var(--g);border-color:var(--g);color:#fff}
+.btn.y{background:var(--y);border-color:var(--y);color:#14201A}
+.btn.ghost{background:transparent}
+.pill{font-size:13px;font-weight:700;color:var(--soft)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.ans{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:6px;font-size:15px}
+.ans h4{margin:0;font-size:15px;color:var(--g)}
+.ans dl{margin:0;display:grid;gap:4px}
+.ans dt{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase}
+.ans dd{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:var(--soft);font-size:15px}
+.hidden-vote{font-size:15px;color:var(--soft)}
+.del{font-size:12px;border:0;background:none;color:var(--soft);cursor:pointer;text-decoration:underline;justify-self:start;min-height:32px}
+</style>
+
+<script>
+{
+const DYN=[
+ {id:'d8',code:'D8 · M4 · Direcionar',t:'Tríade dos sócios',ask:'Se tivessem de abrir mão de um pilar, qual seria?',how:'Voto secreto. O facilitador revela os três votos juntos.',vote:true,
+  opts:[['Crescimento','Abro mão de crescer mais rápido'],['Controle','Abro mão de manter o controle'],['Liquidez','Abro mão de caixa para os sócios']]},
+ {id:'d16',code:'D16 · M5 · Escolher',t:'As 4 escolhas da LTL',ask:'Para quem a LTL serve, onde joga, como vence e o que não vai fazer?',how:'Responda sozinho, em 8 minutos. Depois as respostas são vistas lado a lado.',
+  fields:[['quem','Para quem a LTL serve?'],['onde','Onde a LTL joga?'],['como','Como a LTL vence?'],['nao','O que a LTL não vai fazer?']]},
+ {id:'d11',code:'D11 · M5 · Escolher',t:'Voto da estratégia-mãe',ask:'Defender, evoluir ou transformar?',how:'Voto individual. O facilitador revela o resultado; depois cada um defende o seu voto em 1 minuto.',vote:true,
+  opts:[['Defender','Proteger a posição conquistada e a margem'],['Evoluir','Melhorar a posição dentro do mesmo jogo'],['Transformar','Mudar o jogo: novo público, proposta ou modelo']]},
+ {id:'d9',code:'D9 · M4 · Direcionar',t:'Capa de revista 2030',ask:'Que manchete vocês querem ler sobre a LTL em dezembro de 2030?',how:'Escreva a sua capa: manchete, 3 números e a foto que a ilustraria. A capa ao lado se monta enquanto você digita.'},
+ {id:'d15',code:'D15 · M7 · Executar',t:'Cadeira, governança e rituais',ask:'Quem decide o quê, quando e com base em quê?',how:'Dê uma nota de 1 a 5 para cada pergunta e marque a sua cadeira de hoje e a ideal.',
+  qs:[['Qual a sua cadeira?','Você continua como CEO agora ou não?'],['A estratégia está clara?','Consegue explicar em 1 minuto onde joga e como vence?'],['A estrutura está definida?','Cada pessoa sabe seu papel?'],['Como estão os rituais?','Reuniões semanais com agenda e KPIs?'],['Os incentivos estão alinhados?','Bônus e metas conectados à estratégia?']]},
+ {id:'d12',code:'D12 · M6 · Desdobrar',t:'Obstáculos',ask:'O que, dentro e fora de casa, nos separa da capa de 2030?',how:'Liste o que vê dentro e fora de casa e priorize os 5 obstáculos que mais afastam da capa.'},
+ {id:'d14',code:'D14 · M6 · Desdobrar',t:'Plano de ação',ask:'Quem é dono de cada ação que remove os obstáculos?',how:'Para cada obstáculo: ação, quem executa, owner, recursos, meta, governança e tradeoff.'}
+];
+const OBF=[['acao','Ação'],['exec','Quem executa'],['owner','Owner (garante a entrega)'],['rec','Recursos'],['meta','Meta'],['gov','Governança'],['trade','Tradeoff (do que abrimos mão)']];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API='https://script.google.com/macros/s/AKfycbxPuneKT2tfEzLcPKT9oT742hdwb2YzBF_NvI5JHwNhSu98lbV-FZH20awNS-Ob75SutQ/exec';
+let me=null,senha=null,owner=false,cfg={released:[],active:null,reveal:{}},mine={},all=[],names={},view='d8',tab='resp',peek={},armed=null;
+let saveT=null,saving=false,again=false;
+const saveEl=$('#save');
+
+function released(id){return owner||(cfg.released||[]).includes(id)}
+function renderSteps(){
+  $('#steps').innerHTML=DYN.map(d=>`<button data-step="${d.id}" aria-current="${view===d.id}" ${released(d.id)?'':'disabled'}>${cfg.active===d.id?'<span class="live" aria-label="ativa agora"></span>':''}${esc(d.code.split(' · ')[0])} · ${esc(d.t)}</button>`).join('');
+}
+function renderTabs(){
+  const t=$('#tabs');t.hidden=!owner;
+  t.innerHTML=owner?`<button role="tab" data-tab="panel" aria-selected="${tab==='panel'}">Painel do facilitador</button><button role="tab" data-tab="resp" aria-selected="${tab==='resp'}">Responder (como sócio)</button>`:'';
+  $('#steps').hidden=owner&&tab==='panel';
+}
+function val(id,k){return (mine[id]||{})[k]??''}
+function field(id,k,label,hint,area){
+  return `<label class="f">${esc(label)}${hint?`<small>${esc(hint)}</small>`:''}${area?`<textarea data-d="${id}" data-k="${k}">${esc(val(id,k))}</textarea>`:`<input type="text" data-d="${id}" data-k="${k}" value="${esc(val(id,k))}">`}</label>`;
+}
+function bars(counts){
+  const tot=Object.values(counts).reduce((a,b)=>a+b,0)||1;
+  return `<div class="result">${Object.entries(counts).map(([k,n])=>`<div class="bar"><span>${esc(k)}</span><div class="t"><i style="width:${Math.round(n/tot*100)}%"></i></div><span>${n}</span></div>`).join('')}</div>`;
+}
+function cover(d){
+  d=d||{};
+  const n=i=>`<div><b>${esc(d['n'+i+'v']||'[ __ ]')}</b><span>${esc(d['n'+i+'l']||'número '+i)}</span></div>`;
+  return `<div class="cov" aria-label="Prévia da capa de revista"><div class="mast">VISÃO</div><div class="ed">DEZEMBRO 2030 · EDIÇÃO ESPECIAL</div><div class="ph">${esc(d.foto||'[ a foto que ilustraria a capa ]')}</div><div class="nums">${n(1)}${n(2)}${n(3)}</div><div class="hl"><small>REPORTAGEM DE CAPA</small><p>${esc(d.manchete||'A LTL que [ sua manchete ]')}</p></div></div>`;
+}
+function rvHtml(id){const r=(cfg.reveal||{})[id];return r?`<div class="box"><h3>Resultado revelado</h3>${bars(r.counts)}</div>`:`<div class="wait">O resultado aparece aqui quando o facilitador revelar.</div>`}
+function body(d){
+  const id=d.id;
+  if(d.vote){
+    return `<div class="box"><div class="opts" role="radiogroup" aria-label="${esc(d.ask)}">${d.opts.map(([o,s])=>`<label class="opt"><input type="radio" name="${id}" data-d="${id}" data-k="v" value="${esc(o)}" ${val(id,'v')===o?'checked':''}><b>${esc(o)}</b><span>${esc(s)}</span></label>`).join('')}</div>${field(id,'pq','Por quê?','Opcional. Vai ajudar na defesa de 1 minuto.',true)}</div>`+
+      `<div id="rv">${rvHtml(id)}</div>`;
+  }
+  if(id==='d16')return `<div class="box two">${d.fields.map(([k,l])=>field(id,k,l,'',true)).join('')}</div>`;
+  if(id==='d9')return `<div class="covwrap"><div class="box">${field(id,'manchete','Manchete','Ex.: “O grupo que…”',false)}
+    ${[1,2,3].map(i=>`<div class="two">${field(id,'n'+i+'v','Número '+i,'Ex.: 40, R$ 120 mi, 1º',false)}${field(id,'n'+i+'l','O que ele mede','Ex.: unidades, faturamento',false)}</div>`).join('')}
+    ${field(id,'foto','A foto que ilustraria a capa','Descreva a cena',false)}${field(id,'bonus','Bônus: a manchete daqui a 10 anos','',false)}</div><div id="covprev">${cover(mine.d9)}</div></div>`;
+  if(id==='d15')return `<div class="box">${d.qs.map(([q,s],i)=>`<div class="q5"><b>${esc(q)}</b><p>${esc(s)}</p><div class="scale" role="group" aria-label="${esc(q)}">${[1,2,3,4,5].map(n=>`<button type="button" data-d="d15" data-k="q${i}" data-n="${n}" aria-pressed="${Number(val('d15','q'+i))===n}">${n}</button>`).join('')}</div></div>`).join('')}</div>
+    <div class="box two">${field(id,'hoje','Minha cadeira hoje','Ex.: CEO, conselho, expansão, operação, financeiro',false)}${field(id,'ideal','Minha cadeira ideal','',false)}</div>`;
+  if(id==='d12')return `<div class="box two">${field(id,'int','Entropias internas','Cultura, liderança, processos, pessoas, capital, tecnologia',true)}${field(id,'ext','Riscos externos','Concorrência, regulação, mercado, tecnologia, macroeconomia',true)}</div>
+    <div class="box"><h3>Os 5 que mais afastam da capa</h3>${[1,2,3,4,5].map(i=>field(id,'top'+i,i+'º obstáculo','',false)).join('')}</div>`;
+  if(id==='d14')return `<div class="box">${[1,2,3,4,5].map(i=>`<details class="ob" ${i===1?'open':''}><summary>Obstáculo ${i}${val('d12','top'+i)?': '+esc(val('d12','top'+i)):''}</summary><div class="two">${field(id,'o'+i,'Obstáculo','',false)}${OBF.map(([k,l])=>field(id,k+i,l,'',false)).join('')}</div></details>`).join('')}</div>`;
+  return '';
+}
+function renderResp(){
+  const d=DYN.find(x=>x.id===view)||DYN[0];
+  if(!released(d.id)){$('#main').innerHTML=`<div class="note">Aguardando o facilitador liberar a primeira dinâmica. Deixe esta página aberta.</div>`;return}
+  $('#main').innerHTML=`<section class="dyn"><div class="dhead"><div class="code">${esc(d.code)}</div><h2>${esc(d.t)}</h2><div class="ask">${esc(d.ask)}</div><p class="how">${esc(d.how)}</p></div>${body(d)}</section>`;
+}
+function ansHtml(d,r){
+  const a=r.data[d.id]||{};const rows=[];
+  if(d.vote){const shown=peek[d.id];rows.push(['Voto',shown?a.v:(a.v?'Votou (oculto)':'')]);if(shown)rows.push(['Por quê',a.pq])}
+  else if(d.id==='d16')d.fields.forEach(([k,l])=>rows.push([l,a[k]]));
+  else if(d.id==='d9'&&!Object.values(a).some(v=>v))return `<div class="ans"><h4>${esc(names[r.id]||'Sócio')}</h4><span class="empty">Ainda sem resposta.</span></div>`;
+  else if(d.id==='d9')return `<div class="ans"><h4>${esc(names[r.id]||'Sócio')}</h4>${cover(a)}${a.bonus?`<dl><dt>Daqui a 10 anos</dt><dd>${esc(a.bonus)}</dd></dl>`:''}</div>`;
+  else if(d.id==='d15'){d.qs.forEach(([q],i)=>rows.push([q,a['q'+i]?a['q'+i]+' / 5':'']));rows.push(['Cadeira hoje',a.hoje],['Cadeira ideal',a.ideal])}
+  else if(d.id==='d12'){rows.push(['Internas',a.int],['Externas',a.ext]);[1,2,3,4,5].forEach(i=>rows.push([i+'º obstáculo',a['top'+i]]))}
+  else if(d.id==='d14')[1,2,3,4,5].forEach(i=>{if(a['o'+i]||a['acao'+i])rows.push(['Obstáculo '+i,[a['o'+i],...OBF.map(([k,l])=>a[k+i]?l+': '+a[k+i]:'')].filter(Boolean).join('\n')])});
+  const f=rows.filter(([,v])=>v);
+  return `<div class="ans"><h4>${esc(names[r.id]||'Sócio')}</h4>${f.length?`<dl>${f.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:'<span class="empty">Ainda sem resposta.</span>'}<button class="del" data-del="${esc(r.id)}">${armed===r.id?'Confirmar: apagar todas as respostas desta pessoa':'Apagar respostas desta pessoa'}</button></div>`;
+}
+function renderPanel(){
+  $('#main').innerHTML=`<div class="panel">${DYN.map(d=>{
+    const rel=(cfg.released||[]).includes(d.id),act=cfg.active===d.id,rv=(cfg.reveal||{})[d.id];
+    const answered=all.filter(r=>Object.values(r.data[d.id]||{}).some(v=>v!==''&&v!=null)).length;
+    let extra='';
+    if(d.vote){const c={};d.opts.forEach(([o])=>c[o]=0);all.forEach(r=>{const v=(r.data[d.id]||{}).v;if(v in c)c[v]++});
+      extra=`<div class="acts"><button class="btn ghost" data-peek="${d.id}">${peek[d.id]?'Esconder votos':'Ver votos (só na sua tela)'}</button><button class="btn ${rv?'on':'y'}" data-reveal="${d.id}">${rv?'Revelado · ocultar dos sócios':'Revelar resultado aos sócios'}</button></div>${(peek[d.id]||rv)?bars(c):'<p class="hidden-vote">Votos ocultos até você ver ou revelar.</p>'}`}
+    return `<article class="pcard"><header><h3><small>${esc(d.code)}</small>${esc(d.t)}</h3><div class="acts"><span class="pill">${answered} de ${all.length} responderam</span><button class="btn ${rel?'on':''}" data-rel="${d.id}" aria-pressed="${rel}">${rel?'Liberada':'Liberar'}</button><button class="btn ${act?'y':''}" data-act="${d.id}" aria-pressed="${act}">${act?'Ativa agora':'Tornar ativa'}</button></div></header>${extra}<div class="grid">${all.length?all.map(r=>ansHtml(d,r)).join(''):'<p class="empty">Ninguém abriu o caderno ainda.</p>'}</div></article>`}).join('')}</div>`;
+}
+function render(){renderTabs();renderSteps();(owner&&tab==='panel')?renderPanel():renderResp()}
+
+let dirty=new Set();
+function queueSave(){clearTimeout(saveT);saveEl.textContent='Salvando…';saveT=setTimeout(doSave,900)}
+async function post(b){const r=await fetch(API,{method:'POST',body:JSON.stringify(b)});return r.json()}
+async function get(q){const r=await fetch(API+'?'+new URLSearchParams(q));return r.json()}
+async function doSave(){
+  if(saving){again=true;return}
+  const list=[...dirty];dirty.clear();if(!list.length){saveEl.textContent='Salvo';return}
+  saving=true;
+  try{for(const d of list){const r=await post({a:'save',nome:me,dyn:d,data:mine[d]||{}});if(!r.ok)throw r}saveEl.textContent='Salvo'}
+  catch(e){list.forEach(d=>dirty.add(d));saveEl.textContent='Não foi possível salvar agora. Vou tentar de novo.';setTimeout(queueSave,4000)}
+  saving=false;if(again){again=false;doSave()}
+}
+function setVal(d,k,v){mine[d]={...(mine[d]||{}),[k]:v};dirty.add(d);queueSave();if(d==='d9'){const p=$('#covprev');if(p)p.innerHTML=cover(mine.d9)}}
+async function saveCfg(next){cfg={...cfg,...next};render();try{const r=await post({a:'cfg',senha,cfg});if(!r.ok)throw r}catch(e){saveEl.textContent='Não foi possível salvar o painel.'}}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.d&&t.type!=='radio')setVal(t.dataset.d,t.dataset.k,t.value)});
+document.addEventListener('change',e=>{const t=e.target;if(t.type==='radio'&&t.dataset.d)setVal(t.dataset.d,t.dataset.k,t.value)});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.step){view=b.dataset.step;if(owner)tab='resp';render();return}
+  if(b.dataset.tab){tab=b.dataset.tab;render();return}
+  if(b.dataset.n){setVal('d15',b.dataset.k,Number(b.dataset.n));b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+  if(b.dataset.rel){const r=new Set(cfg.released||[]);r.has(b.dataset.rel)?r.delete(b.dataset.rel):r.add(b.dataset.rel);saveCfg({released:[...r]});return}
+  if(b.dataset.act){const id=b.dataset.act;const r=new Set(cfg.released||[]);r.add(id);saveCfg({active:cfg.active===id?null:id,released:[...r]});return}
+  if(b.dataset.peek){peek[b.dataset.peek]=!peek[b.dataset.peek];render();return}
+  if(b.dataset.reveal){const d=DYN.find(x=>x.id===b.dataset.reveal);const rv={...(cfg.reveal||{})};
+    if(rv[d.id])delete rv[d.id];else{const c={};d.opts.forEach(([o])=>c[o]=0);all.forEach(r=>{const v=(r.data[d.id]||{}).v;if(v in c)c[v]++});rv[d.id]={counts:c,at:Date.now()}}
+    saveCfg({reveal:rv});return}
+  if(b.dataset.del){const id=b.dataset.del;if(armed!==id){armed=id;render();return}armed=null;post({a:'del',senha,nome:id}).then(pollAll).catch(()=>{saveEl.textContent='Não foi possível apagar.'});return}
+  if(b.id==='sair'){try{localStorage.removeItem('ltl_nome')}catch(e){}location.reload();return}
+});
+
+function idle(){return !document.activeElement||!document.activeElement.matches('input,textarea')}
+async function pollCfg(){try{const r=await get({a:'cfg'});if(r.ok){cfg={released:[],active:null,reveal:{},...r.cfg};
+  if(!owner&&cfg.active&&cfg.active!==view&&idle())view=cfg.active;
+  if(!owner&&!released(view)&&cfg.released.length)view=cfg.released[0];
+  if(idle())render();else{renderSteps();const x=$('#rv');if(x)x.innerHTML=rvHtml(view)}}}catch(e){}}
+async function pollAll(){try{const r=await get({a:'all',senha});if(!r.ok){if(r.erro==='senha'){try{sessionStorage.removeItem('ltl_senha')}catch(e){}location.reload()}return}
+  cfg={released:[],active:null,reveal:{},...r.cfg};all=Object.entries(r.all||{}).map(([n,d])=>({id:n,data:d}));all.forEach(x=>names[x.id]=x.id);
+  if(tab==='panel'&&idle())renderPanel();else renderSteps()}catch(e){}}
+function gate(title,label,type,btn,cb){
+  $('#main').innerHTML=`<form class="box" id="gate" style="max-width:520px"><h2 style="font-size:36px;color:var(--gd)">${title}</h2><label class="f">${label}<input type="${type}" id="gv" autocomplete="off" required></label><button class="btn on" type="submit">${btn}</button></form>`;
+  $('#gate').addEventListener('submit',e=>{e.preventDefault();const v=$('#gv').value.trim();if(v)cb(v)});$('#gv').focus();
+}
+async function loadMine(){try{const r=await get({a:'mine',nome:me});if(r.ok){mine={};for(const k in r.data)mine[k]={...r.data[k]}}}catch(e){}}
+async function start(){
+  if(API.startsWith('COLE')){$('#main').innerHTML='<div class="note">Falta colar a URL do Apps Script na página.</div>';return}
+  if(location.hash==='#painel'){
+    owner=true;tab='panel';me='Facilitador (teste)';
+    try{senha=sessionStorage.getItem('ltl_senha')}catch(e){}
+    const go=async v=>{senha=v;const r=await get({a:'all',senha}).catch(()=>({}));if(!r.ok){gate('Painel do facilitador','Senha incorreta. Tente de novo.','password','Entrar',go);return}
+      try{sessionStorage.setItem('ltl_senha',v)}catch(e){}$('#who').textContent='Facilitador: E3 Business';await loadMine();await pollAll();render();setInterval(pollAll,5000)};
+    senha?go(senha):gate('Painel do facilitador','Senha do painel','password','Entrar',go);return;
+  }
+  try{me=localStorage.getItem('ltl_nome')}catch(e){}
+  const go=async v=>{me=v;try{localStorage.setItem('ltl_nome',v)}catch(e){}
+    $('#who').innerHTML='Respondendo como <b></b> · <button id="sair" class="del" style="color:#F2B700">trocar</button>';$('#who b').textContent=me;
+    await loadMine();await pollCfg();render();setInterval(pollCfg,5000)};
+  me?go(me):gate('Bem-vindo ao caderno','Seu nome','text','Entrar',go);
+}
+start();
+}
+</script>
+</body>
+</html>
